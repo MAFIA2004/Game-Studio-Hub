@@ -1,0 +1,11 @@
+# Informe de trabajo
+- Proyecto, tarea, agente, fecha y versión:
+- Objetivo:
+- Cambios y archivos:
+- Errores encontrados y reparados:
+- Pendientes y bloqueos:
+- Pruebas ejecutadas y resultados reales:
+- Pruebas no realizadas:
+- Evidencias y enlaces:
+- Riesgos y regresiones:
+- Estado y siguiente paso:
