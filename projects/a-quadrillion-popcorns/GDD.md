@@ -1,5 +1,5 @@
 # A Quadrillion Popcorns — Game Design Document (GDD)
-**Versión:** 0.2 · 2026-12-09 · Estado: propuesta de diseño, no implementada ni validada en Play.
+**Versión:** 0.3 · 2026-12-09 · Estado: propuesta de diseño, no implementada ni validada en Play.
 **Nombre provisional:** A Quadrillion Popcorns. **Motor propuesto:** Unity 3D + C# (URP), sujeto a confirmación del director. PC, un jugador, primera persona, sin conexión. Referencia conceptual: Quadrillion Carrots; identidad, arte, código y nombres propios originales.
 **Meta de campaña aprobada:** construir y abastecer el cine más grande del universo, entregando su pedido final de 10^15 palomitas (mil billones en español de escala larga). La producción histórica es una estadística, no una condición de victoria. No es necesario almacenar todas las palomitas simultáneamente.
 
@@ -52,7 +52,7 @@ Valores provisionales de balance. Compras únicas salvo niveles de mejora. Las t
 | GOLD | Semillas doradas | 150000 | nueva zona; 5 palomitas/grano, valor 3 monedas por palomita | FACT1 |
 | LAB1 | Laboratorio gigante | 1500000 | módulos masivos, desbloquea variedad gigante | GOLD |
 | COSMIC | Sector cósmico | 25000000 | variedad cósmica y megamódulos | LAB1 |
-Los módulos de sector incluyen ampliaciones de entrada/salida para evitar que una única cinta inicial limite permanentemente la producción. Cada módulo tiene coste y capacidad configurables.
+Los módulos de sector incluyen ampliaciones de entrada/salida para evitar que una única cinta inicial limite permanentemente la producción. Los paquetes LOG1–LOG4, MOD1–MOD2 y M0–M6 de sección 13 son nuevas compras propuestas de v0.3; el precio de COSMIC incluye M0, no se cobra dos veces. Cada módulo tiene coste y capacidad configurables.
 Fórmulas: coste del siguiente nivel n (n=0 inicial) = ceil(precio_base × 1,75^n); tasa del nivel n = tasa_base × 1,5^n; 10 niveles por módulo de etapa. Capacidades redondeadas a enteros. Compra múltiple calcula suma exacta, nunca solo precio final × cantidad. Cuello de botella de línea automatizada = mínimo de cosecha, transporte de grano, horno y transporte de salida convertido a la misma unidad, aplicando rendimiento de variedad. Monedas/s = palomitas vendidas/s × valor unitario.
 Variedades: normal 1 palomita/grano, valor 1; dorada 5, valor 3; gigante 25, valor 10; cósmica 100, valor 50. El color, tamaño y rareza son legibles y tienen iconos; no dependen solo del color.
 Los pedidos consumen palomitas del inventario o buffer de salida y acreditan su valor normal por cada entrega parcial, más una bonificación única al completar la cuota. No se exige una segunda entrega para cobrar, ni se acredita una misma unidad a varios pedidos. Los hitos de producción se conservan como estadísticas/logros sin pago en MVP para evitar inflación. Ver tabla de campaña en sección 6. Los pedidos no caducan ni penalizan al jugador por tardar. Se puede vender libremente mientras se amplía la planta; la cuota no retrocede.
@@ -78,7 +78,7 @@ La cuota de C07 es independiente de las anteriores; el total de campaña supera 
 
 **Reglas de acceso:** las compras base de sección 5 mantienen sus precios y requisitos de equipo; añadir requisito C01 completado para SILO1, BOT1, BELT1; C02 para OVEN2, BOT2, FIELD2, BELT2, CHAIN1; C03 para FACT1; C04 para GOLD y LAB1; C05 para COSMIC. Herramientas manuales, riego y mejoras de capacidad accesibles antes. Los hitos intermedios nunca bloquean maquinaria imprescindible para terminar el pedido actual. A partir de C05, megamódulos escalables disponibles antes de la cuota final: comprobar mediante simulación que la tasa accesible permite cerrar cada capítulo sin espera excesiva. Si no, adelantar escalones y ajustar costes. No bloquear un medio de producción detrás del pedido que lo necesita.
 
-**Escalada:** cada sector avanzado tiene escalones de volumen abstracto; multiplicador de capacidad ×10 por escalón, coste provisional ceil(25.000.000 × 15^k), k=0..9. Se habilitan por poder adquisitivo y hitos intermedios configurables del capítulo activo, no por completar ese mismo capítulo. Aplicar multiplicador coordinado a campo, transporte, horno y salida; los lotes representan grandes cantidades. Simular ingresos parciales, reinversión y coste total de módulos antes de fijar el balance. Objetivo tentativo total 6–12 h; si la simulación no lo cumple, ajustar tasas, costes y cuotas intermedias sin cambiar los destinos aprobados.
+**Escalada:** cada sector avanzado tiene escalones de volumen abstracto; multiplicador de capacidad ×10 por escalón, coste provisional ceil(25.000.000 × 15^k), k=0..9. Se habilitan por poder adquisitivo y hitos del capítulo activo, no por completar ese mismo capítulo. Para v0.3, aplicar exactamente la escalera de sección 13: M0–M3 en C06, M4–M6 en C07. Los escalones M7–M9 quedan reservados para juego libre. Aplicar multiplicador coordinado a campo, transporte, horno y salida; los lotes representan grandes cantidades. Simular ingresos parciales, reinversión y coste total de módulos antes de fijar el balance. Objetivo revisado: 4–6 h para una primera campaña, con referencia del escenario económico de sección 13. No es una duración verificada en el juego. Mantener destinos y cuotas aprobados, ajustar tasas y precios tras playtests.
 
 Prestigio opcional reservado para después del final de campaña para no borrar pedidos y confundir la historia. Fórmula preliminar de fichas = floor(sqrt(producción de esta partida / 10^9)); bonificación de tasa ×(1+0,15×fichas gastadas). Conservar récords, cine completado y cosméticos; confirmar reinicio de economía y abrir una nueva campaña con identificador distinto. Puede seguir jugando indefinidamente sin prestigiar.
 
@@ -111,7 +111,76 @@ Criterio de salida del MVP: P1–P4 jugables, C01→C02 funcional, guardado func
 Seguir AGENTS.md de Game-Studio-Hub. Claude asigna Issues e IDs; roles sugeridos: A1 Core/economía/guardado, A2 jugador/herramientas, A3 arte/efectos/audio, A4 mundo/máquinas/logística, QA independiente. Cada tarea declara archivos propios, dependencias, aceptación y permisos; evitar escrituras simultáneas. No cambiar código de otro proyecto. Documentar objetivo, cambios, archivos, fallos reparados, pendientes, pruebas (ejecutadas o no), capturas reales, riesgos y commit. Responder al director con OK/PARCIAL/ERROR/BLOQUEADO + ID + enlace. Decisiones nuevas registradas y precios versionados. No inventar capturas, mediciones ni implementaciones. Claude valida antes de cerrar.
 
 ## 11. Decisiones pendientes
-Confirmar motor, nombre comercial, repositorio del código, estilo visual definitivo, plataforma de lanzamiento y alcance de P1. Validar precios, bonificaciones, requisitos de compras, escalado, mejoras de riego y tiempos con simulación y playtests; no están calibrados todavía. Los siete destinos, el propósito de construir/abastecer el cine y el pedido final de 10^15 quedan aprobados por el propietario el 2026-12-09. Los demás detalles nuevos son propuestas de diseño. No aprobar gasto ni publicación comercial en este documento.
+Confirmar motor, nombre comercial, repositorio del código, estilo visual definitivo, plataforma de lanzamiento y alcance de P1. Validar precios, bonificaciones, requisitos de compras, escalado, mejoras de riego y tiempos con simulación detallada y playtests; el escenario agregado de sección 13 ya fue calculado, pero no sustituye el balance del juego real. Los siete destinos, el propósito de construir/abastecer el cine y el pedido final de 10^15 quedan aprobados por el propietario el 2026-12-09. Los demás detalles nuevos son propuestas de diseño. No aprobar gasto ni publicación comercial en este documento.
 
 ## 12. Registro de cambios
 - v0.2 (2026-12-09): objetivo de cine galáctico aprobado; campaña de pedidos reales en lugar de hitos de producción como condición final, entrega parcial remunerada, contenedor visual, expansión del cine, hitos intermedios, regeneración mejorable, cambios de economía, arquitectura, persistencia y QA. Documento actualizado; sin código, pruebas de Play ni simulación de balance ejecutadas.
+
+- v0.3 (2026-12-09): planificación cuantitativa de campaña delegada por el propietario. Se calculó un escenario agregado de compras e ingresos, se adelantaron los desbloqueos espaciales y se propusieron paquetes logísticos coordinados. No se ejecutó Unity ni se modificó código del juego.
+
+## 13. Plan de ritmo y balance v0.3
+### 13.1 Regla de campaña
+Una sola partida continua, sin reiniciar dinero, herramientas, terrenos, máquinas ni inventario entre destinos. Solo cambia el pedido activo. El jugador comienza con una meta de 100 y recibe nuevos objetivos automáticamente tras cada entrega completa; el cine se amplía por módulos. Las cantidades de sección 6 se conservan. No dividir el juego en siete mapas ni exigir viajar a otro mapa para entregar. El contador del pedido actual empieza en cero, pero se conservan las estadísticas históricas. Mostrar desde el principio próximo desbloqueo y mejora útil.
+
+### 13.2 Resultado del modelo de balance
+Escenario determinista de referencia ejecutado el 2026-12-09: compras secuenciales según fondos y requisitos de entrega, ingresos parciales, bonificaciones al terminar y tasas efectivas supuestas (no medidas). Saldos y unidades enteros exactos con BigInt; tiempos calculados como unidades/tasa. No simula recorrido, animaciones, cultivo individual, colas de máquinas, elección libre, pausas, latencia ni errores. Se han comprobado asequibilidad de las compras de esta ruta y continuidad de ingresos, NO el rendimiento de una implementación. La primera versión con hitos M1=1%, M2=10%, M3=50% en C06 arrojó ~392 min solo para la estación espacial; se descarta por esperas prolongadas.
+
+| Destino | Pedido | Minutos de referencia | Ritmo de primera partida al 55–70% de tasa | Tasa efectiva final supuesta (palomitas/s) |
+|---|---:|---:|---:|---:|
+| C01 Cine de pueblo | 100 | 0,94 | 1,3–1,7 min | 2 |
+| C02 Multicines | 10.000 | 13,30 | 19–24 min | 30 |
+| C03 Parque | 100.000 | 25,86 | 37–47 min | 120 |
+| C04 Estadio | 1.000.000 | 21,32 | 30–39 min | 1.800 |
+| C05 Ciudad | 100.000.000 | 17,66 | 25–32 min | 100.000 |
+| C06 Estación espacial | 1.000.000.000.000 | 61,67 | 88–112 min | 1.000.000.000 |
+| C07 Estreno galáctico | 1.000.000.000.000.000 | 46,67 | 67–85 min | 1.000.000.000.000 |
+| TOTAL | 1.001.000.101.110.100 | 187,42 (3,12 h) | 4,46–5,68 h | — |
+
+La sensibilidad 55–70% supone que todas las tasas efectivas se reducen proporcionalmente, sin modificar costes ni decisiones. Es un escenario ilustrativo, no predicción de retención ni garantía de 4–6 h. La tasa final astronómica representa unidades lógicas agregadas, jamás objetos físicos.
+
+### 13.3 Compras adicionales y cuellos de botella
+Precios en monedas del juego, propuestos. Estos paquetes amplían coordinadamente campo, robots/cintas, buffer y salida; no multiplican el valor de cada unidad ni sustituyen los requisitos de herramientas anteriores. Las capacidades de diseño deben igualar o superar la tasa final de referencia de la línea según variedad y pérdidas medidas. Para automatización, capacidad nominal de grano >= ceil(tasa de palomitas/rendimiento) y capacidad de salida >= tasa de palomitas. Dimensionar buffers para al menos 2 s de tasa nominal, con contabilidad agregada y backpressure.
+
+| ID | Disponible | Coste | Tasa efectiva de referencia después de compra | Requisito adicional |
+|---|---|---:|---:|---|
+| LOG1 | C03 | 12.000 | 120 normales/s | FIELD2, BELT2 |
+| LOG2 | C04 | 30.000 | 350 normales/s | FACT1, LOG1 |
+| LOG3 | C04 | 90.000 | 850 normales/s | LOG2 |
+| LOG4 | C04 | 180.000 | 1.800 normales/s | LOG3 |
+| MOD1 | C05 | 5.000.000 | 50.000 gigantes/s | LAB1, LOG4 |
+| MOD2 | C05 | 15.000.000 | 100.000 gigantes/s | MOD1 |
+| COSMIC/M0 | C06 | 25.000.000 | 1.000.000 cósmicas/s | COSMIC incluye línea inicial; MOD2, LAB1 |
+| M1 | C06, 0,1% del pedido | 375.000.000 | 10.000.000/s | M0 |
+| M2 | C06, 1% | 5.625.000.000 | 100.000.000/s | M1 |
+| M3 | C06, 10% | 84.375.000.000 | 1.000.000.000/s | M2 |
+| M4 | C07, inicio | 1.265.625.000.000 | 10.000.000.000/s | M3 |
+| M5 | C07, 1% | 18.984.375.000.000 | 100.000.000.000/s | M4 |
+| M6 | C07, 10% | 284.765.625.000.000 | 1.000.000.000.000/s | M5 |
+
+GOLD conserva precio 150.000; con LOG4, la variedad dorada permite 9.000 palomitas/s (1.800 granos/s ×5), salida ampliada como parte de GOLD. LAB1 conserva precio 1.500.000 e incluye línea de 25.000 gigantes/s (1.000 granos/s ×25). MOD1/MOD2 suben la tasa efectiva y su capacidad de salida. M0–M6 conservan fórmula de precios de sección 6. Su tasa nominal de grano es al menos 1/100 de su tasa de palomitas (cósmico). El jugador puede automatizar órdenes; las compras requieren decisión, no se cobran solas.
+C06 incluye indicadores de 0,1%, 1% y 10% además de los hitos estándar; C07 usa 1% y 10%. No exigir 100% para abrir una mejora necesaria para alcanzarlo.
+
+### 13.4 Ruta reproducible del cálculo
+La lista es una ruta posible, no obliga al jugador a comprar en este orden. Todas las compras se realizan al alcanzar el mayor de (unidades requeridas por hito, unidades para pagar el coste). Los IDs sin hito explícito tienen mínimo 0. La tasa es de palomitas efectivamente entregadas por segundo, incluye interacción manual implícita. Grano y palomita se distinguen. Antes de BOT2, el jugador sigue recogiendo y entregando a mano; BOT1 automatiza cosecha, no venta.
+
+| Capítulo | Tasa inicial | Secuencia de compra → tasa posterior |
+|---|---:|---|
+| C01 | 1,5 | BAG1 a 40 entregadas → 2 |
+| C02 | 2 | RAK1→3; FIELD1→4; OVEN1→6; VAC1→9; BAG2→13; SILO1→13; BOT1→20; BELT1→30 |
+| C03 | 30 | OVEN2→45; BOT2→60; FIELD2→60; BELT2→60; HEAT1→60; CHAIN1→60; LOG1→120 |
+| C04 | 120 | FACT1→120; LOG2→350; LOG3→850; LOG4→1.800 |
+| C05 | 1.800 | GOLD→9.000; LAB1→25.000; MOD1→50.000; MOD2→100.000 |
+| C06 | 100.000 | COSMIC/M0→1.000.000; M1→10.000.000; M2→100.000.000; M3→1.000.000.000 |
+| C07 | 1.000.000.000 | M4→10.000.000.000; M5→100.000.000.000; M6→1.000.000.000.000 |
+
+Algoritmo reproducible: iniciar saldo 0 y tiempo 0; por capítulo, entregado=0; para cada compra de la ruta, calcular delta=max(0, hito-entregado, ceil(max(0,coste-saldo)/valor por unidad)). Si entregado+delta supera cuota, ruta inválida. Añadir delta/tasa al tiempo, delta al entregado y delta×valor-coste al saldo; aplicar nueva tasa y, si cambia variedad, valor nuevo a entregas futuras. Completar la cuota restante, sumar bonus del capítulo, conservar saldo y tasa. Se parte con valor 1; tras GOLD valor 3, LAB1 valor 10, COSMIC valor 50. No se usa venta libre ni ingresos de retos. Saldos al cierre de C01–C05: 85; 3.255; 37.955; 777.955; 982.093.181. Al cierre de C06: 49.935.582.093.181; C07: 49.794.919.957.093.181. Son resultados del escenario, no precios definitivos.
+
+### 13.5 Evitar aburrimiento y trabajo repetitivo
+- Primer minuto: recoger, explotar, entregar, comprar bolsa y abrir el segundo cliente; tutorial integrado, sin muro de texto.
+- Primeros 15–25 min: aspiradora y robot; enseñar crecimiento sin largas caminatas. La recogida manual deja de ser obligatoria conforme aparece la automatización.
+- Capítulos C03–C05: construir y ampliar físicamente la línea; objetivos sugeridos por el cuello de botella; recordar que no hay que comprar todo para avanzar.
+- C06–C07: la ruta de referencia tiene 15–17 min activos entre grandes escalones. Añadir objetivos opcionales cada 2–5 min (optimizar una línea, activar una ráfaga visual, personalizar un módulo del cine, preparar expedición); no bloquear producción, no imponer tareas repetitivas, no añadir ingresos al modelo base hasta balancearlos. Si una prueba muestra más de 5 min sin decisión interesante, ofrecer mejoras intermedias útiles y volver a simular.
+- Victoria: animación de gran estreno, estadísticas y acceso a juego libre; conservar todo si no se elige prestigio.
+
+### 13.6 Validación pendiente y entregables
+A1/Core: implementar simulador de economía reproducible y pruebas de rutas alternativas, verificar capacidad real de cada cuello de botella, fondos y ausencia de bloqueos. A2 y A4: cronometrar recorrido/cosecha/entrega, y calibrar tasas efectivas con 3 playtests; A3: que la escala sea perceptible sin afectar la tasa. QA: probar sin compras óptimas, guardar/cargar en cambio de pedido, verificar que no hay duplicación ni pérdida, y documentar minutos por etapa. Director aprueba cambios de balance tras evidencias. Este plan no implementa el juego ni asegura que la duración real coincida con el modelo.
