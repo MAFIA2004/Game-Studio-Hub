@@ -1,5 +1,5 @@
 # A Quadrillion Popcorns — Game Design Document (GDD)
-**Versión:** 0.3 · 2026-12-09 · Estado: propuesta de diseño, no implementada ni validada en Play.
+**Versión:** 0.4 · 2026-12-09 · Estado: propuesta de diseño, no implementada ni validada en Play.
 **Nombre provisional:** A Quadrillion Popcorns. **Motor propuesto:** Unity 3D + C# (URP), sujeto a confirmación del director. PC, un jugador, primera persona, sin conexión. Referencia conceptual: Quadrillion Carrots; identidad, arte, código y nombres propios originales.
 **Meta de campaña aprobada:** construir y abastecer el cine más grande del universo, entregando su pedido final de 10^15 palomitas (mil billones en español de escala larga). La producción histórica es una estadística, no una condición de victoria. No es necesario almacenar todas las palomitas simultáneamente.
 
@@ -25,7 +25,7 @@ El arranque incluye una máquina básica instalada, 20 plantas, una bolsa y 0 mo
 
 ## 4. Controles, sensaciones y feedback
 WASD movimiento, ratón mira, E interacción/vertido/venta, clic izquierdo herramienta, 1–4 ranuras, Tab tienda/inventario, Esc pausa. Reasignación de teclas y sensibilidad; FOV 70–100, opciones de desactivar sacudidas, destellos, vibración y blur; subtítulos si hay voz.
-Mano: recoger planta o palomitas próximas. Rastrillo: barrer en arco visible hacia un punto. Aspiradora: cono desde la boquilla, estelas y partículas convergentes; nunca limpiar fuera del alcance mostrado. Cañón térmico: barrido de bandeja, convierte granos depositados, no crea ni destruye existencias. Reacción en cadena: pulsación carga y dispara un lote; propagación visual por celdas, conversión confirmada por simulación. Máquinas: mostrar progreso, capacidad, atasco y destino. Sonido en capas (pop individual al principio, grupos y textura continua después), límite de voces y volumen. HUD: monedas, dos inventarios con capacidad, acción contextual, producción/s, cliente activo, entregado/objetivo, porcentaje, recompensa y acceso al mapa de campaña. Contenedor transparente representa 0–100 % de avance con volumen normalizado, animación de carga y celebración de envío; no depende de simular cada unidad. Tienda muestra coste, efecto actual→nuevo, requisitos y retorno estimado.
+Mano: recoger planta o palomitas próximas. Rastrillo: barrer en arco visible hacia un punto. Aspiradora: cono desde la boquilla, estelas y partículas convergentes; nunca limpiar fuera del alcance mostrado. Cañón térmico: barrido de bandeja, convierte granos depositados, no crea ni destruye existencias. Reacción en cadena: pulsación carga y dispara un lote; propagación visual por celdas, conversión confirmada por simulación. Máquinas: mostrar progreso, capacidad, atasco y destino. Sonido personalizado mediante ElevenLabs Sound Effects, satisfactorio y con identidad propia; capas (pop individual al principio, grupos y textura continua después), límite de voces y volumen. Cumplir sección 14. HUD: monedas, dos inventarios con capacidad, acción contextual, producción/s, cliente activo, entregado/objetivo, porcentaje, recompensa y acceso al mapa de campaña. Contenedor transparente representa 0–100 % de avance con volumen normalizado, animación de carga y celebración de envío; no depende de simular cada unidad. Tienda muestra coste, efecto actual→nuevo, requisitos y retorno estimado.
 
 ## 5. Economía base (monedas del juego, no euros)
 Valores provisionales de balance. Compras únicas salvo niveles de mejora. Las tasas son capacidades máximas, no se suman automáticamente salvo máquinas paralelas. Los robots transportan, no generan recursos gratis. Precios y tiempos se validan jugando.
@@ -99,7 +99,7 @@ P2 Herramientas: rastrillo, aspiradora, feedback visible, límites de capacidad;
 P3 Espectáculo: reactor térmico, propagación por celdas, efectos de pop, sonido y montículos; visuales desacoplados del balance.
 P4 Automatización: robots, silos, cintas, rutas y backpressure. Criterio: 10 minutos sin intervención, contabilización exacta, atascos recuperables.
 P5 Economía y campaña: siete destinos, hitos intermedios, módulos visibles del cine, final de estreno, variedades, sectores, escalado, prestigio postfinal, UI de cuello de botella. Simulación automatizada de tiempos y crecimiento; ajustar antes de congelar precios.
-P6 Arte y sonido: modelos originales, mazorcas, herramientas, máquinas y robots de estilo caricaturesco; materiales optimizados; accesibilidad. No copiar assets de la referencia.
+P6 Arte y sonido: modelos originales, mazorcas, herramientas, máquinas y robots de estilo caricaturesco; materiales optimizados; accesibilidad. No copiar assets de la referencia. Aplicar dirección sonora de sección 14 desde P1 y sustituir placeholders antes del cierre de cada mecánica; revisión multiagente obligatoria de sección 15 en todas las entregas jugables.
 P7 Guardado y QA final: migraciones, cargas corruptas, pruebas de rendimiento y equilibrio, build PC. Persistencia básica debe existir desde P1 y reforzarse aquí.
 Orden P1→P2→P3→P4→P5; arte puede trabajar en paralelo con contratos de assets y sin editar los mismos archivos. Sin autorizaciones de gasto ni créditos de Lovable.
 
@@ -108,7 +108,7 @@ Unitarias: invariantes de recursos, compra sin fondos, requisitos, costes múlti
 Criterio de salida del MVP: P1–P4 jugables, C01→C02 funcional, guardado funcional, 30 min sin bloqueo ni pérdida de recursos, evidencia y métricas reales, director valida. No confundir este GDD con implementación.
 
 ## 10. Coordinación de agentes
-Seguir AGENTS.md de Game-Studio-Hub. Claude asigna Issues e IDs; roles sugeridos: A1 Core/economía/guardado, A2 jugador/herramientas, A3 arte/efectos/audio, A4 mundo/máquinas/logística, QA independiente. Cada tarea declara archivos propios, dependencias, aceptación y permisos; evitar escrituras simultáneas. No cambiar código de otro proyecto. Documentar objetivo, cambios, archivos, fallos reparados, pendientes, pruebas (ejecutadas o no), capturas reales, riesgos y commit. Responder al director con OK/PARCIAL/ERROR/BLOQUEADO + ID + enlace. Decisiones nuevas registradas y precios versionados. No inventar capturas, mediciones ni implementaciones. Claude valida antes de cerrar.
+Seguir AGENTS.md de Game-Studio-Hub. Claude asigna Issues e IDs; roles sugeridos: A1 Core/economía/guardado, A2 jugador/herramientas, A3 arte/efectos/audio, A4 mundo/máquinas/logística, QA independiente. Cada tarea declara archivos propios, dependencias, aceptación y permisos; evitar escrituras simultáneas. No cambiar código de otro proyecto. Documentar objetivo, cambios, archivos, fallos reparados, pendientes, pruebas (ejecutadas o no), capturas reales, riesgos y commit. Responder al director con OK/PARCIAL/ERROR/BLOQUEADO + ID + enlace. Decisiones nuevas registradas y precios versionados. No inventar capturas, mediciones ni implementaciones. Claude valida antes de cerrar. Para este proyecto son obligatorios los roles independientes, ciclo de crítica, mejora, QA funcional y prueba como jugador de sección 15.
 
 ## 11. Decisiones pendientes
 Confirmar motor, nombre comercial, repositorio del código, estilo visual definitivo, plataforma de lanzamiento y alcance de P1. Validar precios, bonificaciones, requisitos de compras, escalado, mejoras de riego y tiempos con simulación detallada y playtests; el escenario agregado de sección 13 ya fue calculado, pero no sustituye el balance del juego real. Los siete destinos, el propósito de construir/abastecer el cine y el pedido final de 10^15 quedan aprobados por el propietario el 2026-12-09. Los demás detalles nuevos son propuestas de diseño. No aprobar gasto ni publicación comercial en este documento.
@@ -117,6 +117,8 @@ Confirmar motor, nombre comercial, repositorio del código, estilo visual defini
 - v0.2 (2026-12-09): objetivo de cine galáctico aprobado; campaña de pedidos reales en lugar de hitos de producción como condición final, entrega parcial remunerada, contenedor visual, expansión del cine, hitos intermedios, regeneración mejorable, cambios de economía, arquitectura, persistencia y QA. Documento actualizado; sin código, pruebas de Play ni simulación de balance ejecutadas.
 
 - v0.3 (2026-12-09): planificación cuantitativa de campaña delegada por el propietario. Se calculó un escenario agregado de compras e ingresos, se adelantaron los desbloqueos espaciales y se propusieron paquetes logísticos coordinados. No se ejecutó Unity ni se modificó código del juego.
+
+- v0.4 (2026-12-09): ElevenLabs aprobado como proveedor de efectos personalizados; estándar sonoro y protocolo obligatorio de máxima calidad, crítica independiente, mejora, QA funcional y prueba crítica de jugador. Sin generar audio, gastar créditos, ejecutar Unity ni modificar código.
 
 ## 13. Plan de ritmo y balance v0.3
 ### 13.1 Regla de campaña
@@ -184,3 +186,42 @@ Algoritmo reproducible: iniciar saldo 0 y tiempo 0; por capítulo, entregado=0; 
 
 ### 13.6 Validación pendiente y entregables
 A1/Core: implementar simulador de economía reproducible y pruebas de rutas alternativas, verificar capacidad real de cada cuello de botella, fondos y ausencia de bloqueos. A2 y A4: cronometrar recorrido/cosecha/entrega, y calibrar tasas efectivas con 3 playtests; A3: que la escala sea perceptible sin afectar la tasa. QA: probar sin compras óptimas, guardar/cargar en cambio de pedido, verificar que no hay duplicación ni pérdida, y documentar minutos por etapa. Director aprueba cambios de balance tras evidencias. Este plan no implementa el juego ni asegura que la duración real coincida con el modelo.
+
+## 14. Dirección sonora obligatoria
+**Proveedor aprobado: ElevenLabs Sound Effects** para crear efectos de sonido personalizados. Objetivo: sonido satisfactorio, llamativo, memorable y con identidad propia, sincronizado con acciones y escala visual. No aceptar pitidos genéricos, ruido procedural básico ni efectos de stock genéricos como resultado final; los placeholders deben estar identificados y reemplazarse antes de aprobar cada mecánica. No ejecutar generación de audio en tiempo de juego: usar clips locales. La elección de ElevenLabs no autoriza gastar créditos ni contratar planes; verificar licencia comercial y autorización antes de generar o distribuir assets definitivos.
+
+| Evento | Diseño sonoro requerido |
+|---|---|
+| Cosechar y verter maíz | Crujido de tallo, hojas, cascada de granos y golpe granular al recipiente |
+| Palomita individual | Pop crujiente, con cuerpo y remate breve, agradable al repetirse |
+| Reacción masiva | Oleadas de pops, crescendo y remate espectacular, sin saturación |
+| Rastrillo | Roce y arrastre granular sincronizado con el contacto |
+| Aspiradora | Arranque, motor/succión en bucle, recogida modulada por caudal, aviso de llenado y parada limpia |
+| Horno y cañón térmico | Carga, activación, conversión, bucle y parada diferenciados |
+| Robots, cintas y fábrica | Servos, motores y rodillos con carácter y variación por escala y distancia |
+| UI, compras y mejoras | Confirmaciones cortas, distintivas, satisfactorias; errores diferenciables |
+| Pedidos y estreno | Llenado, cierre, expedición, hitos y celebración final exclusiva |
+
+A3 debe crear un catálogo de eventos, generar candidatos específicos cuando exista autorización, seleccionar por escucha comparativa en contexto, preparar entre 4 y 8 variantes iniciales de efectos repetitivos, recortar silencios, evitar clipping y clics, preparar bucles sin cortes perceptibles y guardar maestros WAV con registro de origen, licencia, fecha y versión. Variar selección, tono y volumen sutilmente sin perder identidad. Mezclar con AudioMixer (SFX, UI, maquinaria, ambiente, música; controles independientes), espacialización 3D para fuentes del mundo, prioridades, pooling y límites de voces; agrupar eventos masivos por densidad en vez de reproducir un clip por palomita. El crecimiento debe percibirse por capas, ritmo y textura, no solo volumen. QA escucha con auriculares y altavoces a distintos niveles, verifica sincronización, ausencia de saturación y fatiga tras 10–15 min de uso repetido, transiciones y parada inmediata de bucles al cambiar herramienta, pausar o salir. El crítico evalúa identidad, placer, claridad y repetición y exige iteración si suena genérico. No marcar el audio como aprobado sin evidencia de escucha real.
+
+## 15. Estándar de máxima calidad y revisión multiagente
+**Mandato del director:** perseguir la máxima calidad de un juego comercial pulido dentro del alcance aprobado. No confundir funcional con terminado; priorizar diversión, sensación de control, impacto audiovisual, claridad, progresión, accesibilidad, estabilidad y rendimiento. No copiar assets ni sacrificar el juego existente. No ampliar alcance, gastar créditos ni introducir dependencias de pago sin permiso. Los agentes deben cuestionar sus propios resultados y buscar mejoras concretas, no aprobar por cortesía.
+
+### 15.1 Responsabilidades independientes
+- Claude/coordinador: asigna tareas, archivos y criterios verificables, controla dependencias y evita escrituras simultáneas; decide qué mejoras delegar dentro del alcance y eleva cambios de visión al director.
+- Implementador (A1–A4 según especialidad): desarrolla, ejecuta sus pruebas básicas, entrega commit y evidencia; no puede darse a sí mismo la aprobación final.
+- Crítico de diseño y calidad (C1, distinto del autor): revisa el resultado, compara con el objetivo de calidad y detecta mecánicas aburridas, feedback débil, modelos genéricos, mala UI, sonidos pobres, ritmo o incoherencias. Emite hallazgos accionables y priorizados; no modifica archivos durante la revisión.
+- Agente de mejora (M1 u otro especialista distinto del crítico): recibe hallazgos, corrige y pule de forma incremental, preserva lo que funciona, entrega cambios trazables y solicita nueva revisión.
+- QA funcional (Q1 independiente): prueba el juego real en Unity Play o build, verifica controles, mecánicas, guardado/carga, economía, colisiones, regresiones, rendimiento y casos límite; reproduce fallos y aporta evidencia. No sustituir Play por inspección de código.
+- Jugador crítico (Q2, independiente de Q1 y de los autores): juega como usuario nuevo sin instrucciones internas, evalúa los primeros minutos, claridad del objetivo, satisfacción, respuesta audiovisual, repetición, decisiones, ritmo de mejoras y ganas de seguir jugando. Señala momentos exactos de confusión o aburrimiento y propone mejoras. No basta con comprobar que no hay bugs.
+
+### 15.2 Ciclo obligatorio por entrega jugable
+1. Implementación con criterios de aceptación definidos antes de tocar código.
+2. Pruebas básicas del autor y congelación de cambios para evaluación.
+3. Crítica C1 y sesiones de Q1/Q2 independientes; si comparten una instancia de Unity, turnos exclusivos y backups, sin edición simultánea ni alteración de partidas reales.
+4. Consolidar hallazgos con ID, gravedad, escena/versión, reproducción, impacto, evidencia y dueño; M1/especialista corrige los aceptados. Los cambios mayores de diseño requieren decisión del director.
+5. Q1 vuelve a probar correcciones y regresiones; C1 y Q2 reevalúan calidad y experiencia afectadas. Repetir hasta satisfacer criterios o declarar explícitamente bloqueo, discrepancia o deuda aceptada por el director.
+6. Claude valida y registra commit, pruebas reales, resultados, limitaciones y decisión de cierre. No afirmar que se jugó, escuchó o midió si no ocurrió. Si faltan agentes o acceso a Unity, registrar BLOQUEADO/PARCIAL; no simular independencia ni inventar evidencia.
+
+### 15.3 Puerta de calidad y entregables
+Evaluar por separado jugabilidad/diversión, sensaciones de herramientas, identidad visual, audio, UI/UX, progresión y balance, rendimiento y estabilidad. Propuesta inicial: valoración razonada 1–5 por dimensión (4/5 mínimo para cierre de entrega, nunca promediar para ocultar una dimensión deficiente); no es una medición objetiva ni sustituye criterios funcionales. Cero bloqueos críticos, pérdida de partida o fallos graves abiertos; defectos menores registrados con responsable y aceptación explícita si se posponen. Medir el objetivo de rendimiento de sección 9 con Profiler, no garantizarlo sin medición. Capturas reales antes/después y clips breves cuando sea posible, logs y tiempos de prueba en el repositorio del proyecto; proteger datos de partidas. Para Q2, registrar al menos una sesión inicial y sesiones sobre cada nueva mecánica o capítulo accesible, con observaciones y decisiones. Antes de publicación, repetir prueba de campaña completa y buscar validación humana del director; una crítica de IA no equivale a estudio de usuarios humanos. No prolongar indefinidamente una ronda sin progreso: si tras dos iteraciones no se resuelve un problema, elevar alternativas al coordinador/director y dejar el estado abierto.
