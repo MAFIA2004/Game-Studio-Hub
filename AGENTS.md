@@ -1,0 +1,2 @@
+# Protocolo del estudio
+Claude dirige; el propietario autoriza gastos y acciones irreversibles. Cada agente recibe un ID y una tarea en Issues. No modificar archivos simultáneamente sin coordinación. Registrar informes detallados en la tarea: objetivo, cambios, archivos, errores reparados y pendientes, pruebas, evidencias y riesgos. Responder a Claude brevemente: OK / PARCIAL / ERROR / BLOQUEADO + ID y enlace. No inventar pruebas. Claude valida antes de cerrar. Usar únicamente accesos autorizados.
