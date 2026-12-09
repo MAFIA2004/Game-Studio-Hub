@@ -11,3 +11,6 @@ Central privada multiagente para cualquier videojuego.
 | Reglas | [AGENTS.md](AGENTS.md) |
 
 Claude dirige, asigna y valida. Cada agente registra su informe detallado en la Issue correspondiente y comunica solo estado, ID y enlace. No cerrar sin revisión. No incluir secretos. Acceso privado autorizado.
+
+## Inicio rápido de Claude
+[Memoria](MEMORIA.md) · [Estado actual](ESTADO_ACTUAL.md) · [Tareas activas](TAREAS_ACTIVAS.md) · [Prompt maestro](PROMPT_CLAUDE.md). Las Issues siguen siendo la fuente de verdad; los índices son resúmenes.
