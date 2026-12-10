@@ -5,18 +5,21 @@
 ## Proyecto activo
 **A Quadrillion Popcorns** (nombre provisional; en el estudio también se le llama **Pop Pop**). Documento de diseño: [GDD v0.8](projects/a-quadrillion-popcorns/GDD.md), fechado 2026-12-09.
 
-## Estado verificado
-- Diseño propuesto. **No implementado ni validado en Play.**
-- Motor: **Unity** (confirmado por el propietario el 2026-12-10). C# con URP según el GDD. PC, un jugador, primera persona.
-- Repositorio privado del juego: `MAFIA2004/poppop` (confirmado por el propietario el 2026-12-10).
-- Issues abiertas: 0.
+## Proyecto Unity (verificado en el equipo del propietario, 2026-12-10)
+- Motor: **Unity 6000.0.85f2** (la misma versión que usa el propietario en sus otros proyectos Unity).
+- Carpeta local: `Documents\UnityProjects\poppop`. Su `origin` es el repositorio privado `MAFIA2004/poppop`.
+- Ramas: `main` y `agent/i1-t104` (la que estaba activa al revisar).
+- Último commit local: 2026-12-09, "T-104 I1 integrate P1 gameplay and preserve local T-000 T-101 T-102". Ya existe trabajo de agentes en el proyecto.
+- Otras carpetas con nombre parecido en `UnityProjects`: `pop pop` (repo `pop-pop`, sin commits) y `popopo` (repo `popopo`, un commit inicial). No son el proyecto activo.
+
+## Estado
+- El GDD es una propuesta de diseño: nunca se validó en Play según el propio documento.
+- **Por reconciliar:** qué está realmente implementado en `poppop` (tareas T-000 a T-104) frente al GDD. Hay que leer las Issues e informes del repo privado antes de dar nada por hecho.
+- Issues abiertas en este Hub: 0.
 - Chats de ChatGPT registrados: ninguno. La prueba piloto con un chat real está pendiente.
 
-## Por confirmar con el propietario
-- Ruta del proyecto de Unity, rama y versión exacta de Unity.
-
 ## Siguiente paso
-1. Confirmar el punto anterior.
+1. Reconciliar el estado real de `poppop` con el GDD (leer Issues, informes y `Docs/NOTA_DEL_DESARROLLADOR.md` de ese repo).
 2. Prueba piloto con un chat real: túnel `@unity`, una orden pequeña, lectura de la respuesta.
 3. Crear la primera Issue de trabajo.
 
