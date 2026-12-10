@@ -7,13 +7,13 @@
 
 ## Estado verificado
 - Diseño propuesto. **No implementado ni validado en Play.**
-- Motor propuesto: Unity 3D con C# (URP), sujeto a confirmación del director. PC, un jugador, primera persona.
+- Motor: **Unity** (confirmado por el propietario el 2026-12-10). C# con URP según el GDD. PC, un jugador, primera persona.
 - Repositorio privado del juego: `MAFIA2004/poppop` (confirmado por el propietario el 2026-12-10).
 - Issues abiertas: 0.
 - Chats de ChatGPT registrados: ninguno. La prueba piloto con un chat real está pendiente.
 
 ## Por confirmar con el propietario
-- Motor, ruta y rama del proyecto de Unity.
+- Ruta del proyecto de Unity, rama y versión exacta de Unity.
 
 ## Siguiente paso
 1. Confirmar el punto anterior.
