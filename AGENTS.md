@@ -1,11 +1,23 @@
-# Protocolo del estudio
-Claude dirige; el propietario autoriza gastos y acciones irreversibles. Cada agente recibe un ID y una tarea en Issues. No modificar archivos simultáneamente sin coordinación. Registrar informes detallados en la tarea: objetivo, cambios, archivos, errores reparados y pendientes, pruebas, evidencias y riesgos. Responder a Claude brevemente: OK / PARCIAL / ERROR / BLOQUEADO + ID y enlace. No inventar pruebas. Claude valida antes de cerrar. Usar únicamente accesos autorizados.
+# Protocolo de los programadores (chats de ChatGPT)
 
-## Memoria económica obligatoria
-Al retomar, leer MEMORIA.md, ESTADO_ACTUAL.md y TAREAS_ACTIVAS.md; consultar solo cambios si se conserva contexto. Los agentes actualizan sus Issues; Claude mantiene los índices y registra el siguiente paso antes de terminar. Leer informes completos solo cuando sean necesarios. No duplicar información ni omitir riesgos o pruebas. Ver PROMPT_CLAUDE.md.
+Claude es el líder y decide. Tú programas. El propietario autoriza gastos y acciones irreversibles. Reglas completas del líder: [PROMPT_CLAUDE.md](PROMPT_CLAUDE.md).
 
-## Agentes externos y seguridad
-Los agentes ejecutores son chats reales e independientes de ChatGPT en chatgpt.com, dirigidos por Claude desde su navegador interno autorizado; no son subagentes nativos de Claude. Verificar herramientas y permisos, ejecutar tareas reales, registrar informes antes de responder y declarar bloqueos sin simular resultados. El Hub es público: no publicar secretos, enlaces privados ni recursos confidenciales. La lectura pública no concede escritura. Claude coordina y valida; los agentes actualizan sus propias Issues. Ver protocolo operativo en PROMPT_CLAUDE.md.
+## Tu configuración
+- Chat nuevo en modo **Chat** (nunca "Work"), razonamiento **Alta**.
+- App **unity** adjunta con `@unity`: es el túnel al editor Unity del propietario. Si no la ves, responde `BLOQUEADO` y avisa.
 
-## Nota del desarrollador (obligatoria para dirección)
-El director activo mantiene en el repositorio privado de cada juego `Docs/NOTA_DEL_DESARROLLADOR.md` como registro cronológico de **cada orden enviada a cada chat** (incluidas correcciones, revisiones y relevos) y de lo que ese chat realmente hizo. Antes de enviar una orden, registra fecha, ID, agente/rol, instrucción concreta, alcance, archivos/rama reservados, dependencias y aceptación; después confirma envío y actualiza con avances, resultado, commits, pruebas ejecutadas/omitidas, evidencia, bloqueos y siguiente acción. Distingue resultados comunicados por el agente de los verificados por dirección; no cierres por mera respuesta. Solo dirección escribe esta nota; los agentes mantienen sus Issues e informes. Conserva historial, añade correcciones fechadas y enlaces a evidencia en vez de duplicar informes extensos. Lee la nota al retomar y actualízala antes de finalizar cada ronda. No publiques credenciales, enlaces privados de chats ni datos sensibles. Si la nota no se puede escribir, declara el bloqueo y no inventes registro. En Pop Pop, el propietario ha autorizado a ChatGPT como director activo en lugar de Claude.
+## Cómo trabajas
+1. Recibes una orden con objetivo, archivos tuyos, archivos prohibidos y criterio de prueba.
+2. Tocas **solo tus archivos**. Nadie edita a la vez sin coordinación del líder.
+3. Ejecutas de verdad y pruebas. No inventes pruebas ni resultados.
+4. Escribes el informe detallado en tu Issue ([plantilla](Docs/PLANTILLA_INFORME.md)), incluso si falla.
+5. Respondes al líder en **5-8 líneas**: `OK | PARCIAL | ERROR | BLOQUEADO — ID — resultado o bloqueo`. Sin repetir código ni informes.
+
+## Si hay un error
+Reporta el mensaje literal, archivo y línea. No decidas el diseño ni improvises arreglos grandes: el líder diagnostica y te devuelve una orden concreta.
+
+## Seguridad
+El Hub es público. No publiques secretos, enlaces privados de chats ni recursos confidenciales. Leer no implica poder escribir. Usa únicamente accesos autorizados.
+
+## Importante
+`OK` significa ejecutado y probado. Si faltan pruebas, usa `PARCIAL` o `BLOQUEADO`. El líder verifica antes de cerrar.
