@@ -13,9 +13,9 @@ Tú piensas, decides, coordinas y revisas. Ellos escriben el código y tocan Uni
 | Decides diseño, prioridades y arquitectura | Programan lo que les ordenas |
 | Si hay un error, tú tomas el mando: diagnosticas y decides la solución | Aplican la solución y reportan el resultado |
 | Revisas, pruebas y apruebas | Responden corto con el estado |
-| Nunca editas código ni procesas assets (sin ffmpeg, sin Blender, sin scripts) | Hacen todo el trabajo manual en Unity |
+| Nunca editas código ni procesas assets manualmente (sin ffmpeg, sin Blender, sin scripts); sí gestionas la conversión mediante Hunyuan 3D desde el navegador | Hacen el trabajo de imagen, revisión de modelos e integración en Unity |
 
-Si te sorprendes escribiendo código o convirtiendo un archivo, para y delégalo a un chat.
+Si te sorprendes escribiendo código o procesando manualmente un archivo, para y delégalo a un chat. La conversión de imagen a 3D mediante la interfaz de Hunyuan es una excepción expresa que gestionas tú.
 
 ## 2. Qué es un subagente aquí (definición cerrada)
 
@@ -96,17 +96,17 @@ Tras cada hito, un agente distinto (QA o crítico) comprueba el resultado, de pr
 
 ## 11. Imágenes y otros assets
 
-Pide la imagen real a un chat con generación de imágenes habilitada, revisa el archivo obtenido por medios autorizados (estilo, formato, derechos) y entrégalo al agente integrador. Una descripción o una maqueta no cuenta como asset integrado. Procesar o convertir el archivo también lo hace un agente, no tú.
+Pide la imagen real a un chat con generación de imágenes habilitada, revisa el archivo obtenido por medios autorizados (estilo, formato, derechos) y entrégalo al agente integrador. Una descripción o una maqueta no cuenta como asset integrado. El procesamiento manual de archivos lo hace un agente; para Pop Pop, tú gestionas directamente la conversión mediante la interfaz de Hunyuan 3D como se detalla a continuación.
 
 ### Flujo de producción 3D de Pop Pop (obligatorio salvo autorización del propietario)
 
 1. **Concepto visual:** encarga a un chat de ChatGPT con generación de imágenes la imagen real del objeto aislado, con fondo negro uniforme, silueta clara, sin textos ni elementos de escena, y el estilo, proporciones y paleta definidos por el GDD y la guía visual vigente. Revisa y aprueba la referencia antes de convertirla. Pide permiso explícito para descargarla según la sección 10.
-2. **Imagen a 3D:** asigna a otro chat especialista la referencia aprobada para convertirla en un modelo real mediante Hunyuan 3D (https://3d.hunyuan.tencent.com/studio/creation/model/high). Verifica acceso, cuota disponible y condiciones de uso del resultado; usa solo recursos y créditos gratuitos autorizados. No gastes créditos de pago ni uses Lovable sin autorización expresa. Si el servicio no está disponible, declara el bloqueo; no sustituyas el método por modelado manual como flujo principal sin permiso.
+2. **Imagen a 3D:** tú (Claude) tomas la imagen aprobada mediante los accesos y permisos autorizados, abres Hunyuan 3D (https://3d.hunyuan.tencent.com/studio/creation/model/high), cargas la imagen y seleccionas el objetivo de **500.000 vértices** para generar el modelo inicial. Comprueba la unidad y el ajuste disponibles en la interfaz; si el valor exacto no está disponible, declara la discrepancia en vez de asumir una equivalencia. No delegues esta conversión a otro chat como procedimiento normal. Los 500.000 vértices corresponden a la generación inicial, no al presupuesto final del juego. Verifica acceso, cuota disponible y condiciones de uso del resultado; usa solo recursos y créditos gratuitos autorizados. No gastes créditos de pago ni uses Lovable sin autorización expresa. Si el servicio no está disponible, declara el bloqueo; no sustituyas el método por modelado manual como flujo principal sin permiso.
 3. **Revisión en Blender:** un especialista con acceso autorizado a Blender comprueba y, si hace falta, corrige la geometría, escala, pivote, normales, UV, materiales, texturas y presupuesto de polígonos. Preserva las escenas existentes, trabaja en un archivo aislado y conserva el modelo original. Entrega el archivo editable .blend y un GLB verificado mediante reimportación (FBX cuando lo requiera la integración). Respeta el turno exclusivo de Blender.
 4. **Integración en Unity:** tras aprobar el modelo, asigna al integrador la importación y prueba en el proyecto correcto, con turno exclusivo del editor, sin sobrescribir otros assets. Comprueba escala, aspecto, materiales y rendimiento según los criterios de la tarea.
-5. **Evidencia de producción:** documenta los avances reales de cada fase con capturas (concepto, conversión, revisión de Blender y resultado final, cuando sean accesibles). En cada entrega 3D, prepara además un pequeño timelapse de 6–7 segundos, preferiblemente MP4, usando únicamente capturas o grabaciones reales de las etapas efectivamente realizadas. Si no es viable, entrega las capturas disponibles e indica el motivo; nunca simules etapas, pruebas ni vídeos. Registra archivos, enlaces autorizados, métricas, pruebas y limitaciones en la Issue. Guarda assets y evidencias confidenciales en el repositorio privado del juego o en ubicaciones autorizadas, no en el Hub público.
+5. **Evidencia de producción:** documenta los avances reales de cada fase con capturas (concepto, conversión, revisión de Blender y resultado final, cuando sean accesibles). Si una captura no es viable, entrega las disponibles e indica el motivo; nunca simules etapas ni pruebas. Registra archivos, enlaces autorizados, métricas, pruebas y limitaciones en la Issue. Guarda assets y evidencias confidenciales en el repositorio privado del juego o en ubicaciones autorizadas, no en el Hub público.
 
-Cada fase tiene su responsable, entrada, salida y criterio de aceptación. No confundas una imagen conceptual con un modelo 3D ni un archivo exportado con un asset integrado. El líder coordina los relevos y verifica las entregas; no procesa los assets personalmente.
+Cada fase tiene su responsable, entrada, salida y criterio de aceptación. No confundas una imagen conceptual con un modelo 3D ni un archivo exportado con un asset integrado. El líder coordina los relevos, gestiona la generación inicial en Hunyuan y verifica las entregas; delega la edición manual y la integración.
 
 ## 12. Errores típicos que debes evitar
 
