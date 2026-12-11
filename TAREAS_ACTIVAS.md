@@ -6,11 +6,12 @@
 |---|---|---|---|---|---|
 | PP-002 (#1) | PP-U1 | APROBADA (falta commit) | `Assets/_Project/**` | — | Commit pendiente: ningún agente tiene git |
 | PP-004/005/006/008 | varios | APROBADAS | — | — | Planta y horno: modelos optimizados e integrados |
-| PP-007 | PP-U1 | APROBADA | — | — | Jugador FPS, cosecha, bolsa 60. Tests 6/6 + 1/1 |
-| PP-009 | PP-U1 | APROBADA | — | PP-007, PP-008 | Horno integrado: tolva, 10/s (60 en 6,002 s), recogida 60, HUD Grano/Palomitas, pool 40 piezas. Tests 5/5 + 1/1, 227 FPS |
-| PP-010 | PP-C1 + líder | EN PROGRESO | concepto + Hunyuan | — | Estación de pedidos del muelle: concepto aprobado, 3D en cola (500k) |
-| PP-011 | PP-U1 | EN PROGRESO | turno exclusivo de Unity | PP-009 | Suite completa de regresión (EditMode + PlayMode) |
+| PP-007 / PP-009 | PP-U1 | APROBADAS | — | — | Cosecha y horno jugables |
+| PP-011 | PP-U1 | APROBADA | — | — | Regresión completa: EditMode 11/11, PlayMode 2/2 (XML leídos por el líder) |
+| PP-010 | PP-C1 + líder | APROBADA | — | — | Estación de pedidos: concepto + Hunyuan 478.088 caras / 410.526 vértices. Cuota Hunyuan hoy: 2 restantes |
+| PP-012 | PP-B1 | EN PROGRESO | `Docs/arte/blender/**`; turno de Blender | PP-010 | LOD0 10-14k / LOD1 2-3k, sockets Deposit, OrderContainer, Panel |
+| PP-013 | PP-U1 | PENDIENTE | `Assets/_Project/**` | PP-012 | Pedido C01 (100), monedas, tienda BAG1 40, saldo 85, C02, guardado |
 
-Pendientes de pulido: las palomitas visibles son esferas amarillas provisionales (falta modelo de palomita); el recinto de recogida es gris provisional.
-Incidencias: Unity se cerró de forma ordenada al entrar en Play (causa externa, no código); reabierto por el líder. HUD: aviso de reconstrucción corregido.
+Pendientes de pulido: palomitas visibles son esferas provisionales; recinto de recogida gris.
+Nota técnica: el callback de resultados de test se pierde con la recarga al entrar en Play; Unity guarda igualmente en LocalLow/DefaultCompany/pop pop/TestResults.xml.
 Mantener solo tareas activas y bloqueos (máximo 20 entradas).
